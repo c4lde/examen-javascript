@@ -24,6 +24,14 @@
     </section>
 
     <formulario-usuario id="formularioUsuario"></formulario-usuario>
+
+    <section class="panel">
+      <div class="campo">
+        <label for="buscador">Buscar usuario</label>
+        <input type="search" id="buscador" placeholder="Nombre, correo o identificación">
+      </div>
+    </section>
+
     <tabla-usuarios id="tablaUsuarios"></tabla-usuarios>
   </main>
 
@@ -44,6 +52,11 @@
           <p id="error-nombre" class="error"></p>
         </div>
         <div class="campo">
+          <label for="fecha">Fecha de nacimiento</label>
+          <input type="text" id="fecha" name="fecha" placeholder="Formato DD/MM/AAAA">
+          <p id="error-nombre" class="error"></p>
+        </div>
+        <div class="campo">
           <label for="email">Email</label>
           <input type="email" id="email" name="email" placeholder="ana.perez@acme.edu.co">
           <p id="error-email" class="error"></p>
@@ -54,13 +67,13 @@
           <p id="error-telefono" class="error"></p>
         </div>
         <div class="campo">
-          <label for="cargo">Cargo</label>
-          <select id="cargo" name="cargo">
-            <option value="">Selecciona un cargo</option>
-            <option value="Administrativo">Administrativo</option>
-            <option value="Docente">Docente</option>
+          <label for="genero">Género</label>
+          <select id="genero" name="genero">
+            <option value="">Selecciona un género</option>
+            <option value="Masculino">Masculino</option>
+            <option value="Femenino">Femenino</option>
           </select>
-          <p id="error-cargo" class="error"></p>
+          <p id="error-genero" class="error"></p>
         </div>
         <div class="campo">
           <label for="contrasena">Contraseña</label>
@@ -94,7 +107,7 @@
               <th>Nombre</th>
               <th>Email</th>
               <th>Teléfono</th>
-              <th>Cargo</th>
+              <th>Género</th>
               <th>Acciones</th>
             </tr>
           </thead>

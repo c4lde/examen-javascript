@@ -139,6 +139,7 @@ class AcmeMenu extends HTMLElement {
 
       elementos.push(
         this.crearEnlace("Usuarios", "html/usuarios.html", "usuarios"),
+        this.crearEnlace("Asignaturas", "html/asignaturas.html", "asignaturas"),
         this.crearEnlace("Exámenes", "html/examenes.html", "examenes"),
         this.crearEnlace("Presentar examen", "html/presentar.html", "presentar"),
         nombreUsuario,

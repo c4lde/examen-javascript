@@ -3,7 +3,7 @@
 // Muestra los exámenes registrados con botones Editar y Eliminar.
 // Plantilla: <template id="tpl-tabla-examenes"> en html/examenes.html
 // Eventos que emite: "editar-examen" y "eliminar-examen" con detail { codigo }
-// Método para la página: renderizar(examenes, codigoEditando)
+// Método para la página: renderizar(examenes, codigoEditando, asignaturas)
 // =========================================================
 
 class TablaExamenes extends HTMLElement {
@@ -44,7 +44,8 @@ class TablaExamenes extends HTMLElement {
   };
 
   // Pinta una fila por examen. La fila del examen en edición se resalta.
-  renderizar(examenes, codigoEditando) {
+  // "asignaturas" se usa para mostrar el nombre de la asignatura de cada examen.
+  renderizar(examenes, codigoEditando, asignaturas) {
     const filas = examenes.map((examen) => {
       const fila = document.createElement("tr");
       fila.setAttribute("data-id", examen.codigo);
@@ -68,6 +69,7 @@ class TablaExamenes extends HTMLElement {
       fila.append(
         celdaCodigo,
         crearCelda(examen.titulo, "Título"),
+        crearCelda(this.nombreAsignatura(examen.asignatura, asignaturas), "Asignatura"),
         crearCelda(`${examen.tiempo} min`, "Tiempo"),
         crearCelda(`${examen.porcentaje} %`, "Aprobación"),
         crearCelda(examen.preguntas.length, "Preguntas"),
@@ -79,7 +81,7 @@ class TablaExamenes extends HTMLElement {
     if (filas.length === 0) {
       const fila = document.createElement("tr");
       const celda = document.createElement("td");
-      celda.colSpan = 6;
+      celda.colSpan = 7;
       celda.className = "vacio";
       celda.textContent = "No hay exámenes registrados.";
       fila.append(celda);
@@ -90,6 +92,12 @@ class TablaExamenes extends HTMLElement {
 
     const totalPreguntas = examenes.reduce((suma, examen) => suma + examen.preguntas.length, 0);
     this.resumen.textContent = `Exámenes: ${examenes.length} | Preguntas en total: ${totalPreguntas}`;
+  }
+
+  // Busca el nombre de la asignatura por su código
+  nombreAsignatura(codigo, asignaturas) {
+    const asignatura = asignaturas.find((a) => a.codigo === codigo);
+    return asignatura !== undefined ? asignatura.nombre : "Sin asignatura";
   }
 }
 

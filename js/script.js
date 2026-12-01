@@ -7,7 +7,8 @@
 // [AQUI] nombres con los que se guarda todo en el localStorage (F12 > Application para verlos)
 // Claves de localStorage y sessionStorage
 const CLAVE_USUARIOS = "acme:usuarios";     // [{ identificacion, nombre, email, telefono, cargo, contrasena }]
-const CLAVE_EXAMENES = "acme:examenes";     // [{ codigo, titulo, tiempo, porcentaje, descripcion, preguntas }]
+const CLAVE_ASIGNATURAS = "acme:asignaturas"; // [{ codigo, nombre, descripcion, creditos }]
+const CLAVE_EXAMENES = "acme:examenes";     // [{ codigo, titulo, tiempo, porcentaje, descripcion, asignatura, preguntas }]
 const CLAVE_RESULTADOS = "acme:resultados"; // [{ codigoExamen, identificacion, nombre, respuestas, aciertos, porcentaje, aprobado }]
 const CLAVE_EN_CURSO = "acme:examenEnCurso"; // { codigo, identificacion, nombre, segundosRestantes, respuestas }
 const CLAVE_SESION = "acme:sesion";         // { identificacion, nombre, email, cargo } (sessionStorage)
@@ -63,21 +64,24 @@ async function inicializarDatos() {
   // leerLocal devuelve null si la clave no existe o si su JSON está dañado
   const faltanUsuarios = leerLocal(CLAVE_USUARIOS, null) === null;
   const faltanExamenes = leerLocal(CLAVE_EXAMENES, null) === null;
-  if (!faltanUsuarios && !faltanExamenes) return;
+  const faltanAsignaturas = leerLocal(CLAVE_ASIGNATURAS, null) === null;
+  if (!faltanUsuarios && !faltanExamenes && !faltanAsignaturas) return;
 
   try {
     const datos = await cargarJSON("datos-iniciales.json");
     if (faltanUsuarios) guardarLocal(CLAVE_USUARIOS, datos.usuarios);
     if (faltanExamenes) guardarLocal(CLAVE_EXAMENES, datos.examenes);
+    if (faltanAsignaturas) guardarLocal(CLAVE_ASIGNATURAS, datos.asignaturas);
     console.log("Datos iniciales cargados desde json/datos-iniciales.json");
   } catch (error) {
     console.error(`${error.message}. Se crea solo el administrador por defecto.`);
     if (faltanUsuarios) guardarLocal(CLAVE_USUARIOS, [ADMIN_POR_DEFECTO]);
     if (faltanExamenes) guardarLocal(CLAVE_EXAMENES, []);
+    if (faltanAsignaturas) guardarLocal(CLAVE_ASIGNATURAS, []);
   }
 }
 
-// ---------- Usuarios, exámenes y resultados ----------
+// ---------- Usuarios, asignaturas, exámenes y resultados ----------
 // Si la clave no existe o está dañada se devuelve un arreglo vacío.
 
 function obtenerUsuarios() {
@@ -86,6 +90,14 @@ function obtenerUsuarios() {
 
 function guardarUsuarios(usuarios) {
   guardarLocal(CLAVE_USUARIOS, usuarios);
+}
+
+function obtenerAsignaturas() {
+  return leerLocal(CLAVE_ASIGNATURAS, []);
+}
+
+function guardarAsignaturas(asignaturas) {
+  guardarLocal(CLAVE_ASIGNATURAS, asignaturas);
 }
 
 function obtenerExamenes() {
@@ -120,8 +132,8 @@ function obtenerSesion() {
 
 function iniciarSesion(usuario) {
   // Nunca se guarda la contraseña en la sesión
-  const { identificacion, nombre, email, cargo } = usuario;
-  sessionStorage.setItem(CLAVE_SESION, JSON.stringify({ identificacion, nombre, email, cargo }));
+  const { identificacion, nombre, email, genero } = usuario;
+  sessionStorage.setItem(CLAVE_SESION, JSON.stringify({ identificacion, nombre, email, genero }));
 }
 
 // El login es la entrada de la aplicación: index.html

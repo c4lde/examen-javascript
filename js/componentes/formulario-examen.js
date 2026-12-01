@@ -4,10 +4,10 @@
 // Cada pregunta es un <editor-pregunta>.
 // Plantilla: <template id="tpl-formulario-examen"> en html/examenes.html
 // Evento que emite: "guardar-examen" con detail { examen, codigoEditando }
-// Métodos para la página: editar(examen), limpiar(), mostrarMensaje(texto, tipo)
+// Métodos para la página: cargarAsignaturas(asignaturas), editar(examen), limpiar(), mostrarMensaje(texto, tipo)
 // =========================================================
 
-// [AQUI] validaciones del examen (codigo, titulo, tiempo, porcentaje, descripcion)
+// [AQUI] validaciones del examen (codigo, titulo, tiempo, porcentaje, asignatura, descripcion)
 // Reglas de validación: cada campo devuelve un mensaje de error o "" si está bien
 const REGLAS_EXAMEN = {
   codigo: (valor) =>
@@ -19,6 +19,9 @@ const REGLAS_EXAMEN = {
     /^\d+$/.test(valor) && Number(valor) >= 1 && Number(valor) <= 180 ? "" : "Minutos enteros entre 1 y 180.",
   porcentaje: (valor) =>
     /^\d+$/.test(valor) && Number(valor) >= 1 && Number(valor) <= 100 ? "" : "Número entero entre 1 y 100.",
+  // El select tiene value "" mientras no se elija una asignatura
+  asignatura: (valor) =>
+    valor !== "" ? "" : "Elige la asignatura del examen.",
   descripcion: (valor) =>
     valor.length >= 10 ? "" : "Describe el examen (mínimo 10 caracteres)."
 };
@@ -141,6 +144,7 @@ class FormularioExamen extends HTMLElement {
       titulo: this.campo("titulo").value.trim(),
       tiempo: Number(this.campo("tiempo").value),
       porcentaje: Number(this.campo("porcentaje").value),
+      asignatura: this.campo("asignatura").value, // se guarda el código de la asignatura
       descripcion: this.campo("descripcion").value.trim(),
       preguntas: editores.map((editor) => editor.obtenerDatos())
     };
@@ -158,13 +162,28 @@ class FormularioExamen extends HTMLElement {
 
   // ---------- Métodos para la página ----------
 
+  // [AQUI] llena el <select> con las asignaturas guardadas (la página se las pasa)
+  cargarAsignaturas(asignaturas) {
+    const select = this.campo("asignatura");
+    const opciones = asignaturas.map((asignatura) => {
+      const opcion = document.createElement("option");
+      opcion.value = asignatura.codigo;
+      opcion.textContent = `${asignatura.codigo} · ${asignatura.nombre}`;
+      return opcion;
+    });
+    // Se conserva la primera opción vacía ("Selecciona una asignatura")
+    select.replaceChildren(select.options[0], ...opciones);
+  }
+
   // Llena el formulario con un examen y lo pasa a modo editar
   editar(examen) {
-    const { codigo, titulo, tiempo, porcentaje, descripcion, preguntas } = examen;
+    const { codigo, titulo, tiempo, porcentaje, asignatura, descripcion, preguntas } = examen;
     this.campo("codigo").value = codigo;
     this.campo("titulo").value = titulo;
     this.campo("tiempo").value = tiempo;
     this.campo("porcentaje").value = porcentaje;
+    // Los exámenes creados antes del módulo de asignaturas no tienen una: queda sin elegir
+    this.campo("asignatura").value = asignatura ?? "";
     this.campo("descripcion").value = descripcion;
 
     this.preguntas.replaceChildren();

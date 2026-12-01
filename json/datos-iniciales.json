@@ -17,9 +17,24 @@
       "contrasena": "Docente123"
     }
   ],
+  "asignaturas": [
+    {
+      "codigo": "JS-101",
+      "nombre": "Programación en JavaScript",
+      "descripcion": "Fundamentos del lenguaje: variables, arreglos, objetos y asincronía.",
+      "creditos": 4
+    },
+    {
+      "codigo": "WEB-101",
+      "nombre": "Desarrollo web front-end",
+      "descripcion": "Manipulación del DOM, eventos y Web Components.",
+      "creditos": 3
+    }
+  ],
   "examenes": [
     {
       "codigo": "JS-001",
+      "asignatura": "JS-101",
       "titulo": "Fundamentos de JavaScript",
       "tiempo": 5,
       "porcentaje": 60,
@@ -53,6 +68,7 @@
     },
     {
       "codigo": "DOM-001",
+      "asignatura": "WEB-101",
       "titulo": "Manipulación del DOM",
       "tiempo": 10,
       "porcentaje": 70,
@@ -85,6 +101,7 @@
     },
     {
       "codigo": "ARR-001",
+      "asignatura": "JS-101",
       "titulo": "Arreglos y objetos",
       "tiempo": 8,
       "porcentaje": 60,
@@ -126,6 +143,7 @@
     },
     {
       "codigo": "ASY-001",
+      "asignatura": "JS-101",
       "titulo": "Asincronía y promesas",
       "tiempo": 10,
       "porcentaje": 70,
@@ -167,6 +185,7 @@
     },
     {
       "codigo": "WEB-001",
+      "asignatura": "WEB-101",
       "titulo": "Repaso rápido: eventos y Web Components",
       "tiempo": 1,
       "porcentaje": 60,

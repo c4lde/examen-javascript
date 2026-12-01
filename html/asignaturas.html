@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gestión de asignaturas · Acme School</title>
+  <link rel="icon" href="../imagenes/logo.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <script src="../js/script.js" defer></script>
+  <script src="../js/componentes/acme-menu.js" defer></script>
+  <script src="../js/componentes/formulario-asignatura.js" defer></script>
+  <script src="../js/componentes/tabla-asignaturas.js" defer></script>
+  <script src="../js/asignaturas.js" defer></script>
+</head>
+<body>
+  <acme-menu activo="asignaturas"></acme-menu>
+
+  <main>
+    <section class="panel">
+      <h1>Gestión de asignaturas</h1>
+      <p class="subtitulo">Crea, actualiza y elimina las asignaturas con las que se categorizan los exámenes.</p>
+    </section>
+
+    <formulario-asignatura id="formularioAsignatura"></formulario-asignatura>
+    <tabla-asignaturas id="tablaAsignaturas"></tabla-asignaturas>
+  </main>
+
+  <!-- Plantilla del Web Component <formulario-asignatura> -->
+  <template id="tpl-formulario-asignatura">
+    <link rel="stylesheet" href="../css/style.css">
+    <section class="panel">
+      <h2 id="tituloFormulario">Nueva asignatura</h2>
+      <form id="formulario" class="formulario" novalidate>
+        <div class="campo">
+          <label for="codigo">Código</label>
+          <input type="text" id="codigo" name="codigo" placeholder="MAT-101">
+          <p id="error-codigo" class="error"></p>
+        </div>
+        <div class="campo">
+          <label for="nombre">Nombre</label>
+          <input type="text" id="nombre" name="nombre" placeholder="Matemáticas básicas">
+          <p id="error-nombre" class="error"></p>
+        </div>
+        <div class="campo">
+          <label for="creditos">Número de créditos</label>
+          <input type="number" id="creditos" name="creditos" min="1" max="10" placeholder="3">
+          <p id="error-creditos" class="error"></p>
+        </div>
+        <div class="campo campo-completo">
+          <label for="descripcion">Descripción</label>
+          <textarea id="descripcion" name="descripcion" rows="2" placeholder="Temas que cubre la asignatura"></textarea>
+          <p id="error-descripcion" class="error"></p>
+        </div>
+
+        <p id="mensaje" class="mensaje campo-completo" role="alert"></p>
+
+        <div class="acciones">
+          <button type="submit" id="btnGuardar" class="btn btn-primario">Crear asignatura</button>
+          <button type="button" id="btnCancelar" class="btn btn-secundario oculto">Cancelar edición</button>
+        </div>
+      </form>
+    </section>
+  </template>
+
+  <!-- Plantilla del Web Component <tabla-asignaturas> -->
+  <template id="tpl-tabla-asignaturas">
+    <link rel="stylesheet" href="../css/style.css">
+    <section class="panel">
+      <div class="encabezado-pagina">
+        <h2>Asignaturas registradas</h2>
+        <p id="resumen" class="subtitulo"></p>
+      </div>
+      <div class="contenedor-tabla">
+        <table>
+          <thead>
+            <tr>
+              <th>Código</th>
+              <th>Nombre</th>
+              <th>Descripción</th>
+              <th>Créditos</th>
+              <th>Exámenes</th>
+              <th>Acciones</th>
+            </tr>
+          </thead>
+          <tbody id="cuerpo"></tbody>
+        </table>
+      </div>
+    </section>
+  </template>
+</body>
+</html>

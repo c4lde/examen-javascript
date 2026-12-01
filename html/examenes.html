@@ -68,6 +68,14 @@
           <p id="error-porcentaje" class="error"></p>
         </div>
         <div class="campo campo-completo">
+          <label for="asignatura">Asignatura</label>
+          <!-- Las opciones las llena formulario-examen.js con las asignaturas guardadas -->
+          <select id="asignatura" name="asignatura">
+            <option value="">Selecciona una asignatura</option>
+          </select>
+          <p id="error-asignatura" class="error"></p>
+        </div>
+        <div class="campo campo-completo">
           <label for="descripcion">Descripción del examen</label>
           <textarea id="descripcion" name="descripcion" rows="2" placeholder="Temas que evalúa el examen"></textarea>
           <p id="error-descripcion" class="error"></p>
@@ -167,6 +175,7 @@
             <tr>
               <th>Código</th>
               <th>Título</th>
+              <th>Asignatura</th>
               <th>Tiempo</th>
               <th>Aprobación</th>
               <th>Preguntas</th>

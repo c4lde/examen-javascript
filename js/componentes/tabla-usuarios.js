@@ -3,7 +3,7 @@
 // Muestra los usuarios registrados con botones Editar y Eliminar.
 // Plantilla: <template id="tpl-tabla-usuarios"> en html/usuarios.html
 // Eventos que emite: "editar-usuario" y "eliminar-usuario" con detail { identificacion }
-// Método para la página: renderizar(usuarios, identificacionEditando)
+// Método para la página: renderizar(usuarios, identificacionEditando, textoVacio)
 // =========================================================
 
 class TablaUsuarios extends HTMLElement {
@@ -44,18 +44,17 @@ class TablaUsuarios extends HTMLElement {
     }));
   };
 
-  // Pinta una fila por usuario. La fila del usuario en edición se resalta.
-  renderizar(usuarios, identificacionEditando) {
+  renderizar(usuarios, identificacionEditando, textoVacio = "No hay usuarios registrados.") {
     const filas = usuarios.map((usuario) => {
       const fila = document.createElement("tr");
       fila.setAttribute("data-id", usuario.identificacion);
       fila.classList.toggle("editando", usuario.identificacion === identificacionEditando);
 
-      const celdaCargo = crearCelda("", "Cargo");
+      const celdaGenero = crearCelda("", "Género");
       const etiqueta = document.createElement("span");
-      etiqueta.className = usuario.cargo === "Docente" ? "etiqueta etiqueta-docente" : "etiqueta";
-      etiqueta.textContent = usuario.cargo;
-      celdaCargo.append(etiqueta);
+      etiqueta.className = usuario.genero === "Femenino" ? "etiqueta etiqueta-femenino" : "etiqueta";
+      etiqueta.textContent = usuario.genero;
+      celdaGenero.append(etiqueta);
 
       const celdaAcciones = crearCelda("", "Acciones");
       const botones = document.createElement("div");
@@ -71,7 +70,7 @@ class TablaUsuarios extends HTMLElement {
         crearCelda(usuario.nombre, "Nombre"),
         crearCelda(usuario.email, "Email"),
         crearCelda(usuario.telefono, "Teléfono"),
-        celdaCargo,
+        celdaGenero,
         celdaAcciones
       );
       return fila;
@@ -82,15 +81,15 @@ class TablaUsuarios extends HTMLElement {
       const celda = document.createElement("td");
       celda.colSpan = 6;
       celda.className = "vacio";
-      celda.textContent = "No hay usuarios registrados.";
+      celda.textContent = textoVacio;
       fila.append(celda);
       filas.push(fila);
     }
 
     this.cuerpo.replaceChildren(...filas);
 
-    const docentes = usuarios.filter((u) => u.cargo === "Docente").length;
-    this.resumen.textContent = `Total: ${usuarios.length} | Docentes: ${docentes} | Administrativos: ${usuarios.length - docentes}`;
+    const femenino = usuarios.filter((u) => u.genero === "Femenino").length;
+    this.resumen.textContent = `Total: ${usuarios.length} | Femenino: ${femenino} | Masculino: ${usuarios.length - femenino}`;
   }
 }
 

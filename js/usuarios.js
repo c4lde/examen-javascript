@@ -9,12 +9,22 @@ protegerPagina();
 
 const formularioUsuario = document.getElementById("formularioUsuario");
 const tablaUsuarios = document.getElementById("tablaUsuarios");
+const buscador = document.getElementById("buscador");
 
 let usuarios = obtenerUsuarios();
 
-// R2: Mostrar los usuarios registrados en la tabla.
+// R2: Mostrar los usuarios registrados en la tabla, filtrados por el texto del buscador.
 function actualizarTabla() {
-  tablaUsuarios.renderizar(usuarios, formularioUsuario.identificacionEditando);
+  const texto = buscador.value.trim().toLowerCase();
+  const filtrados = usuarios.filter((u) =>
+    u.nombre.toLowerCase().includes(texto) ||
+    u.email.toLowerCase().includes(texto) ||
+    u.identificacion.includes(texto)
+  );
+  const textoVacio = usuarios.length === 0
+    ? "No hay usuarios registrados."
+    : "No se encontraron usuarios con esa búsqueda.";
+  tablaUsuarios.renderizar(filtrados, formularioUsuario.identificacionEditando, textoVacio);
 }
 
 // R3: Crear o actualizar. El formulario ya validó los campos; aquí se revisa que
@@ -86,10 +96,11 @@ tablaUsuarios.addEventListener("eliminar-usuario", (e) => {
   actualizarTabla();
 });
 
-// Al cancelar la edición se quita el resaltado de la fila
 formularioUsuario.addEventListener("cancelar-edicion", () => {
   formularioUsuario.mostrarMensaje("", "");
   actualizarTabla();
 });
+
+buscador.addEventListener("input", actualizarTabla);
 
 actualizarTabla();

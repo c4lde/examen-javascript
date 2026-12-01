@@ -11,10 +11,17 @@ const formularioExamen = document.getElementById("formularioExamen");
 const tablaExamenes = document.getElementById("tablaExamenes");
 
 let examenes = obtenerExamenes();
+const asignaturas = obtenerAsignaturas();
+
+// Las asignaturas se crean en su propio módulo; aquí solo se ofrecen en el formulario
+formularioExamen.cargarAsignaturas(asignaturas);
+if (asignaturas.length === 0) {
+  formularioExamen.mostrarMensaje("Primero crea una asignatura en el módulo Asignaturas.", "fallo");
+}
 
 // R2: Mostrar los exámenes registrados en la tabla.
 function actualizarTabla() {
-  tablaExamenes.renderizar(examenes, formularioExamen.codigoEditando);
+  tablaExamenes.renderizar(examenes, formularioExamen.codigoEditando, asignaturas);
 }
 
 // R3: Crear o actualizar. El formulario ya validó los campos y las preguntas;

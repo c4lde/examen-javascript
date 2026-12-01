@@ -6,7 +6,7 @@
 // Métodos para la página: editar(usuario), limpiar(), mostrarMensaje(texto, tipo)
 // =========================================================
 
-// [AQUI] validaciones del usuario (id, nombre, correo, telefono, cargo, contraseña)
+// [AQUI] validaciones del usuario (id, nombre, correo, telefono, 'genero', contraseña)
 // Reglas de validación: cada campo devuelve un mensaje de error o "" si está bien
 const REGLAS_USUARIO = {
   identificacion: (valor) =>
@@ -17,8 +17,8 @@ const REGLAS_USUARIO = {
     EXPRESION_CORREO.test(valor) ? "" : "Escribe un correo válido.",
   telefono: (valor) =>
     EXPRESION_TELEFONO.test(valor) ? "" : "Solo números, entre 7 y 10 dígitos.",
-  cargo: (valor) =>
-    valor === "Administrativo" || valor === "Docente" ? "" : "Elige un cargo.",
+  genero: (valor) =>
+    valor === "Masculino" || valor === "Femenino" ? "" : "Elige un género.",
   contrasena: (valor) =>
     valor.length >= 6 ? "" : "La contraseña debe tener mínimo 6 caracteres."
 };
@@ -93,7 +93,7 @@ class FormularioUsuario extends HTMLElement {
       nombre: this.campo("nombre").value.trim(),
       email: this.campo("email").value.trim().toLowerCase(),
       telefono: this.campo("telefono").value.trim(),
-      cargo: this.campo("cargo").value,
+      genero: this.campo("genero").value,
       contrasena: this.campo("contrasena").value
     };
 
@@ -110,12 +110,12 @@ class FormularioUsuario extends HTMLElement {
 
   // Llena el formulario con un usuario y lo pasa a modo editar
   editar(usuario) {
-    const { identificacion, nombre, email, telefono, cargo, contrasena } = usuario;
+    const { identificacion, nombre, email, telefono, genero, contrasena } = usuario;
     this.campo("identificacion").value = identificacion;
     this.campo("nombre").value = nombre;
     this.campo("email").value = email;
     this.campo("telefono").value = telefono;
-    this.campo("cargo").value = cargo;
+    this.campo("genero").value = genero;
     this.campo("contrasena").value = contrasena;
 
     this.identificacionEditando = identificacion;

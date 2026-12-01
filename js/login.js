@@ -35,7 +35,7 @@ formularioLogin.addEventListener("login-enviar", async (e) => {
   iniciarSesion(usuario);
   formularioLogin.mostrarMensaje(`¡Hola, ${usuario.nombre}! Ingresando...`, "exito");
   formularioLogin.bloquear();
-  console.log(`Sesión iniciada: ${usuario.nombre} (${usuario.cargo})`);
+  console.log(`Sesión iniciada: ${usuario.nombre} (${usuario.genero})`);
 
   setTimeout(() => {
     location.href = "html/usuarios.html";
